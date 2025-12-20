@@ -39,7 +39,7 @@ export default function EditMemberPage() {
     <>
       <Header title="Edit member">
         <PhoneOutgoingIcon size={20} color={COLOR.white} />
-      </AppBar>
+      </Header>
       <div className="container-fluid mt-4">
         <main className="scroll-view">
           <FormBuilder.Root

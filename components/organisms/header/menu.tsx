@@ -27,7 +27,7 @@ interface Props extends PropsWithChildren {
 export const HeaderMenu: React.FC<Props> = ({ isAuth }) => {
   const router = useRouter();
   const gotoHome = () => router.push(PATH.home);
-  const gotoSettings = () => router.push(PATH.dashboard);
+  const gotoSettings = () => router.push(PATH.editProfile);
   const gotoLogin = () => router.push(PATH.login);
   //
   return (
@@ -42,10 +42,9 @@ export const HeaderMenu: React.FC<Props> = ({ isAuth }) => {
       <DropdownMenuItem
         onClick={gotoSettings}
         className="text-label-lg h-[40px] gap-2"
-        disabled
       >
         {/* <SettingsIcon size={24} /> */}
-        Settings
+        Profile
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem

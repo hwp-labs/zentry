@@ -10,20 +10,24 @@ export const PATH = {
   forgotPassword: "/forgot-password",
   ForgotPasswordOtp: (token: string) => `/forgot-password-otp/${token}`,
   ResetPassword: (token: string) => `/reset-password/${token}`,
+  // profile
+  profile: "/profile",
+  editProfile: "/profile/edit",
+  updatePassword: "/profile/update-password",
   // members
   members: "/members",
   createMember: "/members/create",
   MemberDetails: (id: unknown) => `/members/${id}`,
   EditMember: (id: unknown) => `/members/${id}/edit`,
   MemberSurvey: (id: unknown) => `/members/${id}/survey`,
-  // dashboard
-  dashboard: "/dashboard",
+  // others
 };
 
 export const ADMIN_PATH = {
   home: "/admin",
   // auth
   login: "/admin",
+  dashboard: "/admin/dashboard",
 };
 
 export const PUBLIC_PATHS: string[] = [];
