@@ -12,16 +12,19 @@ import { AvatarUploader } from "@/components/atoms/avatar-uploader";
 import { BottomSheet } from "@/components/atoms/bottom-sheet";
 import { PATH } from "@/constants/PATH";
 
-export default function EditProfilePage() {
+export default function SettingsPage() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  // const handleEditSurvey = () => router.push(PATH.updatePassword);
   const handleEditSurvey = () => setOpen(true);
   const handleSave = () => alert("Saved!");
+  const handleSavePassword = () => {
+    alert("Saved!");
+    router.push(PATH.login);
+  };
   //
   return (
     <>
-      <Header title="Edit profile" />
+      <Header title="Settings" />
       <div className="container-fluid mt-4">
         <main className="scroll-view">
           <FormBuilder.Root
@@ -60,7 +63,32 @@ export default function EditProfilePage() {
       </div>
 
       <BottomSheet open={open} setOpen={setOpen}>
-        BottomSheetContent
+        <FormBuilder.Root
+          title="Update password"
+          description="Required fields are labeled with asterisk (*)"
+        >
+          <TextInput
+            name="password"
+            label="Current Password"
+            type="password"
+            placeholder="********"
+          />
+          <TextInput
+            name="password"
+            label="New Password"
+            type="password"
+            placeholder="********"
+          />
+          <TextInput
+            name="passwordConfirmation"
+            label="Confirm Password"
+            type="password"
+            placeholder="********"
+          />
+          <Button onClick={handleSavePassword} className="h-[40px]">
+            Save
+          </Button>
+        </FormBuilder.Root>
       </BottomSheet>
     </>
   );

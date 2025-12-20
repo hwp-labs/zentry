@@ -10,10 +10,6 @@ export const PATH = {
   forgotPassword: "/forgot-password",
   ForgotPasswordOtp: (token: string) => `/forgot-password-otp/${token}`,
   ResetPassword: (token: string) => `/reset-password/${token}`,
-  // profile
-  profile: "/profile",
-  editProfile: "/profile/edit",
-  updatePassword: "/profile/update-password",
   // members
   members: "/members",
   createMember: "/members/create",
@@ -21,6 +17,7 @@ export const PATH = {
   EditMember: (id: unknown) => `/members/${id}/edit`,
   MemberSurvey: (id: unknown) => `/members/${id}/survey`,
   // others
+  settings: "/settings",
 };
 
 export const ADMIN_PATH = {

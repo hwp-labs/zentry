@@ -2,36 +2,29 @@
 
 import { Dispatch, PropsWithChildren, SetStateAction } from "react";
 //
-import { Button } from "@/components/shadcn/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
-  DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/shadcn/ui/dialog";
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
 } from "@/components/shadcn/ui/drawer";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
 interface Props extends PropsWithChildren {
   open?: boolean;
   setOpen?: Dispatch<SetStateAction<boolean>>;
+  title?: string;
 }
 
 export const BottomSheet: React.FC<Props> = ({
   children,
   open,
   setOpen = () => undefined,
+  title = "Dialog",
 }) => {
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
@@ -39,13 +32,7 @@ export const BottomSheet: React.FC<Props> = ({
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
-            </DialogDescription>
-          </DialogHeader>
+          <DialogTitle className="sr-only">{title}</DialogTitle>
           {children}
         </DialogContent>
       </Dialog>
@@ -55,18 +42,8 @@ export const BottomSheet: React.FC<Props> = ({
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerContent>
-        <DrawerHeader className="text-left">
-          <DrawerTitle>Edit profile</DrawerTitle>
-          <DrawerDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </DrawerDescription>
-        </DrawerHeader>
-        {children}
-        <DrawerFooter className="pt-2">
-          <DrawerClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DrawerClose>
-        </DrawerFooter>
+        <DrawerTitle className="sr-only">{title}</DrawerTitle>
+        <section className="p-4 pt-5">{children}</section>
       </DrawerContent>
     </Drawer>
   );
