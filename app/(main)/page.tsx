@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDaysIcon, Calendar1Icon } from "lucide-react";
-import { AppBar } from "@/components/organisms/app-bar";
+import { Header } from "@/components/organisms/header";
 import { SearchBar } from "@/components/organisms/search-bar";
 import { Fab } from "@/components/organisms/fab";
 import { Filters } from "@/components/atoms/filters";
@@ -21,7 +21,7 @@ export default function HomePage() {
   //
   return (
     <>
-      <AppBar />
+      <Header />
       {/*  */}
       <div className="container-fluid grid gap-6 pt-6">
         <SearchBar />

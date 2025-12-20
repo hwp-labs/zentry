@@ -2,8 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronRightIcon, HomeIcon, PhoneOutgoingIcon, Calendar1Icon } from "lucide-react";
-import { AppBar } from "@/components/organisms/app-bar";
+import {
+  ChevronRightIcon,
+  HomeIcon,
+  PhoneOutgoingIcon,
+  Calendar1Icon,
+} from "lucide-react";
+import { Header } from "@/components/organisms/header";
 import { SearchBar } from "@/components/organisms/search-bar";
 import { Fab } from "@/components/organisms/fab";
 import { Filter, FilterReset } from "@/components/atoms/filters";
@@ -23,7 +28,7 @@ export default function MembersPage() {
   //
   return (
     <>
-      <AppBar title="All members" />
+      <Header title="All members" />
       {/*  */}
       <div className="container-fluid grid gap-6 pt-6">
         <SearchBar />

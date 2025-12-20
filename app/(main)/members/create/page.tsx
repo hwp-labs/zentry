@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckIcon, PhoneOutgoingIcon } from "lucide-react";
-// 
+//
 import { Button } from "@/components/shadcn/ui/button";
-import { AppBar } from "@/components/organisms/app-bar";
+import { Header } from "@/components/organisms/header";
 import { FormBuilder } from "@/components/molecules/form-builder";
 import { TextInput } from "@/components/molecules/form-builder/ui/text-input";
 import { SelectInput } from "@/components/molecules/form-builder/ui/select-input";
@@ -38,7 +38,7 @@ export default function CreateMemberPage() {
   //
   return (
     <>
-      <AppBar title="Add member"/>
+      <Header title="Add member" />
       <div className="container-fluid mt-4">
         <main className="scroll-view">
           <FormBuilder.Root

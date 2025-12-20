@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckIcon } from "lucide-react";
 import { Button } from "@/components/shadcn/ui/button";
-import { AppBar } from "@/components/organisms/app-bar";
+import { Header } from "@/components/organisms/header";
 import { FormBuilder } from "@/components/molecules/form-builder";
 import { TextInput } from "@/components/molecules/form-builder/ui/text-input";
 import { SelectInput } from "@/components/molecules/form-builder/ui/select-input";
@@ -22,7 +22,7 @@ export default function MemberSurveyPage() {
   //
   return (
     <>
-      <AppBar title="Member survey" />
+      <Header title="Member survey" />
       <div className="container-fluid mt-4">
         <main className="scroll-view">
           <FormBuilder.Root

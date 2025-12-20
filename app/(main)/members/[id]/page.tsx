@@ -29,9 +29,9 @@ import {
   HeartIcon,
   HandHeartIcon,
 } from "lucide-react";
-// 
+//
 import { Button } from "@/components/shadcn/ui/button";
-import { AppBar } from "@/components/organisms/app-bar";
+import { Header } from "@/components/organisms/header";
 import { MemberModel } from "@/core/models/MemberModel";
 import { MemberPipe } from "@/core/pipes/MemberPipe";
 import { AvatarUploader } from "@/components/atoms/avatar-uploader";
@@ -51,9 +51,9 @@ export default function MemberDetailsPage() {
   //
   return (
     <>
-      <AppBar title="Member details">
+      <Header title="Member details">
         <Share2Icon size={20} color={COLOR.white} />
-      </AppBar>
+      </Header>
       {/*  */}
       <div className="container-fluid grid gap-6 py-6">
         <main className="scroll-view">
@@ -157,8 +157,12 @@ export default function MemberDetailsPage() {
             />
           </section>
         </main>
-        <footer className="content-fluid px-4 grid">
-          <Button onClick={handleViewSurvey} variant="secondary" className="_w-full h-[48px] text-primary">
+        <footer className="content-fluid grid px-4">
+          <Button
+            onClick={handleViewSurvey}
+            variant="secondary"
+            className="_w-full text-primary h-[48px]"
+          >
             View survey
           </Button>
         </footer>
@@ -188,7 +192,11 @@ export const ListItem: React.FC<ListItemProps> = ({
       <div className="flex-center-between flex-1">
         <div className="grid gap-1">
           <p className="text-body-md text-muted-foreground">{label}</p>
-          <p className={important ? "text-body-md font-medium" : "text-body-md"}>{value}</p>
+          <p
+            className={important ? "text-body-md font-medium" : "text-body-md"}
+          >
+            {value}
+          </p>
         </div>
         {canCopy && (
           <CopyIcon size={18} className="text-muted-foreground min-w-[18px]" />

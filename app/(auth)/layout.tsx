@@ -1,3 +1,9 @@
+import { COLOR } from "@/constants/COLOR";
+
+export const metadata = {
+  themeColor: COLOR.white
+}
+
 export default function AuthLayout({
   children,
 }: {

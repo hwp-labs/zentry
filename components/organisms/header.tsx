@@ -1,43 +1,140 @@
+import { PropsWithChildren } from "react";
+import { useRouter } from "next/navigation";
 import {
-  BellDotIcon,
-  BellIcon,
-  HeartIcon,
-  ShoppingCartIcon,
+  ArrowLeftIcon,
+  EllipsisVerticalIcon,
+  LogInIcon,
+  BugIcon,
+  LogOutIcon,
+  Settings2Icon,
+  ShieldUserIcon,
+  SettingsIcon,
+  CircleUserIcon,
+  ServerIcon,
+  HouseIcon,
 } from "lucide-react";
 //
-import { Logo } from "@/components/atoms/logo";
-import { SearchBar } from "./search-bar";
-import { UserMenu } from "./user-menu";
+import {
+  DropdownMenuGroup,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "../shadcn/ui/dropdown-menu";
+import { AppAvatar } from "../atoms/app-avatar";
+import { APP } from "@/constants/APP";
 import { COLOR } from "@/constants/COLOR";
+import { PATH } from "@/constants/PATH";
 
-export const Header: React.FC = () => {
+interface Props extends PropsWithChildren {
+  title?: string;
+}
+
+export const Header: React.FC<Props> = ({ children, title }) => {
+  const router = useRouter();
+  const gotoHome = () => router.push(PATH.home);
+  const gotoSettings = () => router.push(PATH.dashboard);
+  const gotoLogin = () => router.push(PATH.login);
+  //
   return (
-    <section className="bg-white shadow-sm items-center flex">
-      <div className="root-container w-full">
-        <div className="flex items-center justify-between gap-8">
-          <Logo withName />
-          <SearchBar />
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 cursor-pointer _text-primary border-1 border-gray-100 p-2 rounded-md">
-              <div className="relative">
-                <BellIcon size={18} />
+    <header className="bg-brand px-4 shadow-lg">
+      <div className="flex-center-between h-[60px] gap-2">
+        {/* LEFT */}
+        <figure className="flex items-center gap-2.5">
+          {title ? (
+            <>
+              <ArrowLeftIcon
+                size={24}
+                color={COLOR.white}
+                onClick={() => router.back()}
+              />
+              <p className="text-title-lg text-white">{title}</p>
+            </>
+          ) : (
+            <>
+              <AppAvatar src={"/logo.png"} alt="Z" />
+              <figcaption className="text-title-lg text-white">
+                {APP.name}
+              </figcaption>
+            </>
+          )}
+        </figure>
 
-                <div className="absolute -top-0 right-0 bg-primary size-2 rounded-full"></div>
-              </div>
-              {/* <HeartIcon size={24} fill={COLOR.accentPink} stroke="" /> */}
-              {/* <p className="font-semibold">Notifications</p> */}
-            </div>
-            <div className="flex items-center gap-2 cursor-pointer _text-primary border-1 border-gray-100 p-2 rounded-md relative">
-              <ShoppingCartIcon size={18} />
-              <div className="absolute -top-1 -right-1 size-4 rounded-full text-[10px] font-semibold text-white items-center justify-center flex" style={{ backgroundColor: COLOR.accentPink }}>
-                15
-              </div>
-              {/* <p className="font-semibold">Cart</p> */}
-            </div>
+        {/* RIGHT */}
+        {title ? (
+          <div className="flex items-center gap-4">
+            {children}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="m-0 p-0">
+                <EllipsisVerticalIcon size={24} color={COLOR.white} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="mt-4 w-[160px]" align="end">
+                <DropdownMenuItem
+                  onClick={gotoHome}
+                  className="text-label-lg h-[48px] gap-2"
+                >
+                  <HouseIcon size={24} />
+                  Home
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={gotoSettings}
+                  className="text-label-lg h-[48px] gap-2"
+                  disabled
+                >
+                  <SettingsIcon size={24} />
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={gotoLogin}
+                  className="text-label-lg h-[48px] gap-2"
+                >
+                  <LogInIcon size={24} />
+                  Sign in
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
-          <UserMenu />
-        </div>
+        ) : (
+          <DropdownMenu>
+            <DropdownMenuTrigger className="m-0 p-0">
+              <AppAvatar src={"/images/my-avatar.png"} alt="U" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="mt-4 w-[160px]" align="end">
+              <DropdownMenuLabel className="flex items-center gap-2">
+                {/* <CircleUserIcon className="max-w-[16px]" /> */}
+                Hi, Emmanuel
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  onClick={gotoHome}
+                  className="text-label-lg h-[48px] gap-2"
+                >
+                  <HouseIcon size={24} />
+                  Home
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={gotoSettings}
+                  className="text-label-lg h-[48px] gap-2"
+                >
+                  <SettingsIcon size={24} />
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={gotoLogin}
+                  className="text-label-lg h-[48px] gap-2"
+                >
+                  <LogOutIcon size={24} />
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
-    </section>
+    </header>
   );
 };

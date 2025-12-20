@@ -76,7 +76,7 @@ export const AppError: React.FC<Props> = ({
         </h3>
       </main>
       {/*  */}
-      <footer className="fixed bottom-6 w-full px-6">
+      <footer className="fixed bottom-6 content-fluid px-6">
         <div className="grid gap-4">
           <Button onClick={handleReload} variant="default" className="h-[48px]">
             Reload
