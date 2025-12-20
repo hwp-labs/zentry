@@ -1,32 +1,19 @@
 import { PropsWithChildren } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeftIcon,
-  EllipsisVerticalIcon,
-  LogInIcon,
-  BugIcon,
-  LogOutIcon,
-  Settings2Icon,
-  ShieldUserIcon,
-  SettingsIcon,
-  CircleUserIcon,
-  ServerIcon,
-  HouseIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, EllipsisVerticalIcon } from "lucide-react";
 //
 import {
   DropdownMenuGroup,
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "../shadcn/ui/dropdown-menu";
-import { AppAvatar } from "../atoms/app-avatar";
+} from "../../shadcn/ui/dropdown-menu";
+import { AppAvatar } from "../../atoms/app-avatar";
 import { APP } from "@/constants/APP";
 import { COLOR } from "@/constants/COLOR";
-import { PATH } from "@/constants/PATH";
+import { HeaderMenu } from "./menu";
 
 interface Props extends PropsWithChildren {
   title?: string;
@@ -34,9 +21,6 @@ interface Props extends PropsWithChildren {
 
 export const Header: React.FC<Props> = ({ children, title }) => {
   const router = useRouter();
-  const gotoHome = () => router.push(PATH.home);
-  const gotoSettings = () => router.push(PATH.dashboard);
-  const gotoLogin = () => router.push(PATH.login);
   //
   return (
     <header className="bg-brand px-4 shadow-lg">
@@ -71,29 +55,7 @@ export const Header: React.FC<Props> = ({ children, title }) => {
                 <EllipsisVerticalIcon size={24} color={COLOR.white} />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="mt-4 w-[160px]" align="end">
-                <DropdownMenuItem
-                  onClick={gotoHome}
-                  className="text-label-lg h-[48px] gap-2"
-                >
-                  <HouseIcon size={24} />
-                  Home
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={gotoSettings}
-                  className="text-label-lg h-[48px] gap-2"
-                  disabled
-                >
-                  <SettingsIcon size={24} />
-                  Settings
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={gotoLogin}
-                  className="text-label-lg h-[48px] gap-2"
-                >
-                  <LogInIcon size={24} />
-                  Sign in
-                </DropdownMenuItem>
+                <HeaderMenu />
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -109,27 +71,7 @@ export const Header: React.FC<Props> = ({ children, title }) => {
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem
-                  onClick={gotoHome}
-                  className="text-label-lg h-[48px] gap-2"
-                >
-                  <HouseIcon size={24} />
-                  Home
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={gotoSettings}
-                  className="text-label-lg h-[48px] gap-2"
-                >
-                  <SettingsIcon size={24} />
-                  Settings
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={gotoLogin}
-                  className="text-label-lg h-[48px] gap-2"
-                >
-                  <LogOutIcon size={24} />
-                  Sign out
-                </DropdownMenuItem>
+                <HeaderMenu isAuth />
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
