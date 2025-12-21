@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { Header } from "@/components/organisms/header";
 import { ColumnChart } from "@/components/atoms/charts/column-chart";
 import { DonutChart } from "@/components/atoms/charts/donut-chart";
-import { RingChart } from "@/components/atoms/charts/ring-chart";
 //
 import { MemberModel } from "@/core/models/MemberModel";
 import { PATH } from "@/constants/PATH";
 import membersSeeder from "@/core/seeders/members-seeder.json";
 //
 import { HomeListContent } from "@/components/species/home/components/home-list-content";
+import { COLOR } from "@/constants/COLOR";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -23,14 +23,13 @@ export default function AdminDashboardPage() {
       {/*  */}
       <div className="container-fluid grid gap-6 pt-6">
         <section className="flex flex-col gap-6 px-4">
+          <DonutChart data={donutChartData} tooltipLabel="Members" />
           <ColumnChart
             title="Members Registered"
             subtitle="Jan - Dec 2025"
             data={columnChartData}
             tooltipLabel="Members"
           />
-          <DonutChart />
-          <RingChart />
         </section>
         <main className="scroll-view">
           <p className="text-title-md">Recent members</p>
@@ -42,6 +41,11 @@ export default function AdminDashboardPage() {
     </>
   );
 }
+
+const donutChartData = [
+  { label: "Female", value: 875, fill: COLOR.contrast_40 },
+  { label: "Male", value: 200, fill: COLOR.contrast_50 },
+];
 
 const columnChartData = [
   { label: "Jan", value: 1867 },

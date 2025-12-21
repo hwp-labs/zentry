@@ -17,7 +17,6 @@ import {
 } from "@/components/shadcn/ui/chart";
 import { COLOR } from "@/constants/COLOR";
 
-
 interface Props {
   title?: string;
   subtitle?: string;
@@ -43,7 +42,7 @@ export const ColumnChart: React.FC<Props> = ({
   } satisfies ChartConfig;
 
   return (
-    <Card>
+    <Card className="flex flex-col shadow-none">
       {title || subtitle ? (
         <CardHeader>
           {title ? <CardTitle>{title}</CardTitle> : null}
