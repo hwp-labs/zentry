@@ -23,7 +23,7 @@ export const FilerBy: React.FC<Props> = ({
   defaultValues = [],
   data = [],
 }) => {
-  console.log("🚀 ~ FilerBy ~ data:", data)
+  console.log("🚀 ~ FilerBy ~ data:", data);
   const router = useRouter();
   const searchParams = useSearchParams();
   //
@@ -42,12 +42,15 @@ export const FilerBy: React.FC<Props> = ({
       <BottomSheet open={open} setOpen={setOpen}>
         <ScrollView>
           <h1 className="text-md text-contrast mb-4">{label}</h1>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-0">
             {data.map(({ label, value }, i) => {
               const name = `item_${i + 1}`;
               const checked = defaultValues.includes(value);
               return (
-                <div key={value} className="flex-center-between gap-4">
+                <div
+                  key={value}
+                  className="flex-center-between h-[40px] gap-4 _border border-red-50"
+                >
                   <Label htmlFor={name} className="text-lg font-normal">
                     {label}
                   </Label>

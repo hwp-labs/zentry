@@ -44,12 +44,12 @@ export default function MembersPage() {
           <ChipsReset />
           <SortBy
             name="sortBy"
-            defaultValue="date-desc"
+            defaultValue="DATE_DESC"
             data={[
-              { label: "Name (A-z)", value: "name-asc" },
-              { label: "Name (Z-a)", value: "name-desc" },
-              { label: "Date (A-z)", value: "date-asc" },
-              { label: "Date (Z-a)", value: "date-desc" },
+              { label: "Name (A-z)", value: "NAME_ASC" },
+              { label: "Name (Z-a)", value: "NAME_DESC" },
+              { label: "Date (A-z)", value: "DATE_ASC" },
+              { label: "Date (Z-a)", value: "DATE_DESC" },
             ]}
           />
           <FilerBy

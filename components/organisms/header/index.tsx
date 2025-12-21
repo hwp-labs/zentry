@@ -17,9 +17,14 @@ import { HeaderMenu } from "./menu";
 
 interface Props extends PropsWithChildren {
   title?: string;
+  canGoBack?: boolean;
 }
 
-export const Header: React.FC<Props> = ({ children, title }) => {
+export const Header: React.FC<Props> = ({
+  children,
+  title,
+  canGoBack = true,
+}) => {
   const router = useRouter();
   //
   return (
@@ -29,11 +34,13 @@ export const Header: React.FC<Props> = ({ children, title }) => {
         <figure className="flex items-center gap-2.5">
           {title ? (
             <>
-              <ArrowLeftIcon
-                size={24}
-                color={COLOR.white}
-                onClick={() => router.back()}
-              />
+              {canGoBack && (
+                <ArrowLeftIcon
+                  size={24}
+                  color={COLOR.white}
+                  onClick={() => router.back()}
+                />
+              )}
               <p className="text-title-lg text-white">{title}</p>
             </>
           ) : (

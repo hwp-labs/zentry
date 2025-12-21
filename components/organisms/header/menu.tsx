@@ -18,7 +18,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "../../shadcn/ui/dropdown-menu";
-import { PATH } from "@/constants/PATH";
+import { ADMIN_PATH, PATH } from "@/constants/PATH";
+
+const menuItemStyles = "text-label-lg h-[40px] gap-2"
 
 interface Props extends PropsWithChildren {
   isAuth?: boolean;
@@ -28,31 +30,34 @@ export const HeaderMenu: React.FC<Props> = ({ isAuth }) => {
   const router = useRouter();
   const gotoHome = () => router.push(PATH.home);
   const gotoSettings = () => router.push(PATH.settings);
+  const gotoAdmin = () => router.push(ADMIN_PATH.home);
   const gotoLogin = () => router.push(PATH.login);
   //
   return (
     <>
       <DropdownMenuItem
         onClick={gotoHome}
-        className="text-label-lg h-[40px] gap-2"
+        className={menuItemStyles}
       >
-        {/* <HouseIcon size={24} /> */}
         Home
       </DropdownMenuItem>
       <DropdownMenuItem
         onClick={gotoSettings}
-        className="text-label-lg h-[40px] gap-2"
+        className={menuItemStyles}
       >
-        {/* <SettingsIcon size={24} /> */}
         Settings
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem
-        onClick={gotoLogin}
-        className="text-label-lg h-[40px] gap-2"
+        onClick={gotoAdmin}
+        className={menuItemStyles}
       >
-        {/* <LogInIcon size={24} /> */}
-        {/* <LogOutIcon size={24} /> */}
+        Admin
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        onClick={gotoLogin}
+        className={menuItemStyles}
+      >
         Sign {isAuth ? "out" : "in"}
       </DropdownMenuItem>
     </>

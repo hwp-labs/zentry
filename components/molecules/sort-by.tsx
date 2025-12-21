@@ -39,11 +39,11 @@ export const SortBy: React.FC<Props> = ({
       <Chips label={label} active={open} onClick={toggleOpen} />
       <BottomSheet open={open} setOpen={setOpen}>
         <h1 className="text-md text-contrast mb-4">{label}</h1>
-        <RadioGroup defaultValue={defaultValue} className="flex flex-col gap-4">
+        <RadioGroup defaultValue={defaultValue} className="flex flex-col gap-0">
           {data.map(({ label, value }, i) => {
             const name = `item_${i + 1}`;
             return (
-              <div key={value} className="flex items-center gap-4">
+              <div key={value} className="flex items-center gap-4 _border border-red-50 h-[40px]">
                 <RadioGroupItem id={name} value={value} />
                 <Label htmlFor={name} className="text-lg font-normal">
                   {label}

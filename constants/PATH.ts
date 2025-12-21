@@ -23,8 +23,8 @@ export const PATH = {
 export const ADMIN_PATH = {
   home: "/admin",
   // auth
-  login: "/admin",
-  dashboard: "/admin/dashboard",
+  login: "/login",
+  dashboard: "/admin",
 };
 
 export const PUBLIC_PATHS: string[] = [];
@@ -38,7 +38,7 @@ interface IRedirectPath {
 export const REDIRECT_PATHS: IRedirectPath[] = [
   {
     source: "/admin/login",
-    destination: "/admin",
+    destination: "/login",
     permanent: false,
   },
 ];
