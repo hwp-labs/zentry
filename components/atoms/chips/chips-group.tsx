@@ -1,15 +1,13 @@
 "use client";
 
-// DOCS: https://m3.material.io/components/chips/specs
-
 import clsx from "clsx";
-import { ChevronDownIcon, CheckIcon, FunnelXIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { Badge } from "@/components/shadcn/ui/badge";
 import { SelectorProps } from "@/types/common.type";
 
-interface FiltersProps extends SelectorProps {}
+interface Props extends SelectorProps {}
 
-export const Filters: React.FC<FiltersProps> = ({
+export const ChipsGroup: React.FC<Props> = ({
   value,
   values,
   onChange = () => undefined,
@@ -42,29 +40,5 @@ export const Filters: React.FC<FiltersProps> = ({
         );
       })}
     </section>
-  );
-};
-
-interface FilterProps {
-  label: string;
-}
-
-export const Filter: React.FC<FilterProps> = ({ label }) => {
-  return (
-    <Badge
-      variant={"outline"}
-      className="h-[32px] gap-2 rounded-[8px] pl-3 transition-colors"
-    >
-      <p className="text-label-lg">{label}</p>
-      <ChevronDownIcon size={18} />
-    </Badge>
-  );
-};
-
-export const FilterReset: React.FC = () => {
-  return (
-    <div className="border rounded-[8px] flex-center-center h-[32px] w-[32px] px-2">
-      <FunnelXIcon size={20} className="text-destructive" />
-    </div>
   );
 };

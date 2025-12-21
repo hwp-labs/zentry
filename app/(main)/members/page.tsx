@@ -11,12 +11,19 @@ import {
 import { Header } from "@/components/organisms/header";
 import { SearchBar } from "@/components/organisms/search-bar";
 import { Fab } from "@/components/organisms/fab";
-import { Filter, FilterReset } from "@/components/atoms/filters";
+import { ChipsReset } from "@/components/atoms/chips/chips-reset";
 import { ListBuilder } from "@/components/molecules/list-builder";
+import { SortBy } from "@/components/molecules/sort-by";
+import { FilerBy } from "@/components/molecules/filter-by";
+import { randomAvatarUrlBySex } from "@/utils/common.util";
+import { selectorUtil } from "@/utils/selector.util";
+import { PATH } from "@/constants/PATH";
+//
 import { MemberModel } from "@/core/models/MemberModel";
 import { MemberPipe } from "@/core/pipes/MemberPipe";
-import { randomAvatarUrlBySex } from "@/utils/common.util";
-import { PATH } from "@/constants/PATH";
+import { HouseEnum } from "@/core/enums/HouseEnum";
+import { GroupEnum } from "@/core/enums/GroupEnum";
+import { DepartmentEnum } from "@/core/enums/DepartmentEnum";
 import membersSeeder from "@/core/seeders/members-seeder.json";
 //
 
@@ -34,11 +41,35 @@ export default function MembersPage() {
         <SearchBar />
         {/*  */}
         <section className="horizontal-scroll px-4">
-          <FilterReset />
-          <Filter label="Sort by" />
-          <Filter label="Group" />
-          <Filter label="House" />
-          <Filter label="Department" />
+          <ChipsReset />
+          <SortBy
+            name="sortBy"
+            defaultValue="date-desc"
+            data={[
+              { label: "Name (A-z)", value: "name-asc" },
+              { label: "Name (Z-a)", value: "name-desc" },
+              { label: "Date (A-z)", value: "date-asc" },
+              { label: "Date (Z-a)", value: "date-desc" },
+            ]}
+          />
+          <FilerBy
+            name="house"
+            label="House"
+            defaultValues={["FAVOUR"]}
+            data={selectorUtil.fromEnum(HouseEnum)}
+          />
+          <FilerBy
+            name="group"
+            label="Group"
+            defaultValues={["GROUP_2","MEN"]}
+            data={selectorUtil.fromEnum(GroupEnum)}
+          />
+          <FilerBy
+            name="department"
+            label="Department"
+            defaultValues={["MEDIA", "ICT", "PROGRAMS_ARM"]}
+            data={selectorUtil.fromEnum(DepartmentEnum)}
+          />
         </section>
         {/*  */}
         <main className="scroll-view">

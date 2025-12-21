@@ -78,4 +78,10 @@ const FlexItem: React.FC<PropsWithChildren> = ({ children }) => (
   <div className="flex-1">{children}</div>
 );
 
-export const FormBuilder = { Root, Grid, GridWithLabel, Flex, FlexItem };
+export const FormBuilder = {
+  Root,
+  Grid,
+  GridWithLabel,
+  Flex,
+  FlexItem,
+};

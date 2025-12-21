@@ -6,7 +6,7 @@ import { CalendarDaysIcon, Calendar1Icon } from "lucide-react";
 import { Header } from "@/components/organisms/header";
 import { SearchBar } from "@/components/organisms/search-bar";
 import { Fab } from "@/components/organisms/fab";
-import { Filters } from "@/components/atoms/filters";
+import { ChipsGroup } from "@/components/atoms/chips/chips-group";
 import { ListAccordion } from "@/components/molecules/list-builder/ui/list-accordion";
 import { MemberModel } from "@/core/models/MemberModel";
 import { selectorUtil } from "@/utils/selector.util";
@@ -26,7 +26,7 @@ export default function HomePage() {
       <div className="container-fluid grid gap-6 pt-6">
         <SearchBar />
         {/*  */}
-        <Filters
+        <ChipsGroup
           value="0"
           data={selectorUtil.fromList([
             "All",

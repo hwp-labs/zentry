@@ -15,16 +15,16 @@ import {
 import { useMediaQuery } from "@/hooks/use-media-query";
 
 interface Props extends PropsWithChildren {
+  title?: string;
   open?: boolean;
   setOpen?: Dispatch<SetStateAction<boolean>>;
-  title?: string;
 }
 
 export const BottomSheet: React.FC<Props> = ({
   children,
+  title,
   open,
   setOpen = () => undefined,
-  title = "Dialog",
 }) => {
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
@@ -32,7 +32,7 @@ export const BottomSheet: React.FC<Props> = ({
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-[425px]">
-          <DialogTitle className="sr-only">{title}</DialogTitle>
+          <DialogTitle className="sr-only">{title || "Dialog"}</DialogTitle>
           {children}
         </DialogContent>
       </Dialog>
@@ -42,7 +42,7 @@ export const BottomSheet: React.FC<Props> = ({
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerContent>
-        <DrawerTitle className="sr-only">{title}</DrawerTitle>
+        <DrawerTitle className="sr-only">{title || "Drawer"}</DrawerTitle>
         <section className="p-4 pt-5">{children}</section>
       </DrawerContent>
     </Drawer>
