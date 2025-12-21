@@ -23,7 +23,12 @@ export default function AdminDashboardPage() {
       {/*  */}
       <div className="container-fluid grid gap-6 pt-6">
         <section className="flex flex-col gap-6 px-4">
-          <DonutChart data={donutChartData} tooltipLabel="Members" />
+          <DonutChart
+            title="Total Members"
+            subtitle="Male & Female"
+            data={donutChartData}
+            tooltipLabel="Members"
+          />
           <ColumnChart
             title="Members Registered"
             subtitle="Jan - Dec 2025"
